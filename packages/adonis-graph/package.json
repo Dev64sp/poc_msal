@@ -1,0 +1,70 @@
+{
+  "name": "@actuelburo/adonis-graph",
+  "version": "0.1.0",
+  "description": "Microsoft Graph SDK package for AdonisJS v7 — client credentials, retry/backoff, rate limiting.",
+  "type": "module",
+  "main": "./build/index.js",
+  "types": "./build/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./build/index.js",
+      "types": "./build/index.d.ts"
+    },
+    "./configure": {
+      "import": "./build/configure.js",
+      "types": "./build/configure.d.ts"
+    },
+    "./providers/graph_provider": {
+      "import": "./build/src/providers/graph_provider.js",
+      "types": "./build/src/providers/graph_provider.d.ts"
+    }
+  },
+  "files": [
+    "build",
+    "src/stubs"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf build",
+    "prebuild": "npm run clean",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write \"**/*.{ts,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,json,md}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "adonisjs",
+    "microsoft-graph",
+    "sdk",
+    "oauth2",
+    "client-credentials",
+    "retry",
+    "rate-limit"
+  ],
+  "license": "MIT",
+  "adonisjs": {
+    "providers": [
+      "@actuelburo/adonis-graph/providers/graph_provider"
+    ]
+  },
+  "peerDependencies": {
+    "@adonisjs/core": "^7.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.9"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^22.13.5",
+    "@vitest/coverage-v8": "^3.0.5",
+    "eslint": "^9.20.0",
+    "nock": "^14.0.1",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.1",
+    "vitest": "^3.0.5"
+  }
+}
